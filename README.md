@@ -1,594 +1,975 @@
-# 🎯 FocusLens – AI Study Intelligence System
+
+<div align="center">
+
+# 🎯 FocusLens
+
+### AI-Powered Study Intelligence & Productivity Assistant
+
+**Observe • Understand • Reason • Act**
+
+An intelligent study companion that combines computer vision, generative AI, real-time focus tracking and personalized feedback to help students build productive study habits.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_2.5_Flash-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
+
+![AI](https://img.shields.io/badge/Artificial_Intelligence-8B5CF6?style=flat-square)
+![Computer Vision](https://img.shields.io/badge/Computer_Vision-0EA5E9?style=flat-square)
+![Hackathon](https://img.shields.io/badge/24_Hour-AI_Hardware_Hackathon-orange?style=flat-square)
+![Architecture](https://img.shields.io/badge/Architecture-Modular-success?style=flat-square)
 
 **Built for the 24-Hour AI Hardware Hackathon**
 
-A comprehensive AI-powered study assistant that continuously observes your workspace through a webcam, understands the environment using computer vision, reasons about your focus state using AI, and provides intelligent guidance for optimal productivity.
+[Overview](#-overview) •
+[Features](#-key-features) •
+[Architecture](#-system-architecture) •
+[Installation](#-installation) •
+[Usage](#-usage)
 
-```
-Observe → Understand → Reason → Act
-   ↓          ↓          ↓        ↓
-Camera    Vision API  Gemini  Voice/UI
+</div>
+
+---
+
+## 📌 Overview
+
+**FocusLens** is an AI-powered study intelligence system designed to help students improve concentration, identify distractions and understand their study patterns.
+
+Unlike conventional productivity applications that primarily rely on timers and manual activity tracking, FocusLens uses a webcam to observe the study environment, computer vision to extract contextual information, and Google Gemini to generate intelligent recommendations.
+
+The system integrates visual observations, focus scoring, voice assistance, session tracking and historical analytics into a unified Streamlit dashboard.
+
+---
+
+## 🎯 Problem Statement
+
+Students frequently experience productivity challenges such as:
+
+- Smartphone distractions during study sessions.
+- Difficulty maintaining consistent concentration.
+- Lack of awareness about declining focus.
+- Fatigue and irregular study breaks.
+- Limited insights into personal study habits.
+- Dependence on manual productivity tracking.
+
+Traditional study timers measure time spent studying but do not necessarily measure the quality of a study session.
+
+FocusLens addresses this gap through AI-assisted workspace analysis and contextual feedback.
+
+---
+
+## 💡 Proposed Solution
+
+FocusLens follows an intelligent four-stage framework:
+
+| Stage | Technology | Responsibility |
+|---|---|---|
+| Observe | Webcam & OpenCV | Capture the study environment |
+| Understand | Afferens Vision API | Identify objects and visual indicators |
+| Reason | Gemini 2.5 Flash | Interpret context and generate recommendations |
+| Act | Voice & Streamlit | Deliver feedback and record insights |
+
+```mermaid
+flowchart LR
+    A["Observe<br/>Webcam & OpenCV"]
+    B["Understand<br/>Vision API"]
+    C["Reason<br/>Gemini AI"]
+    D["Act<br/>Voice & Dashboard"]
+
+    A --> B --> C --> D
+    D -. Continuous Monitoring .-> A
+
+    style A fill:#2563eb,color:#fff
+    style B fill:#0891b2,color:#fff
+    style C fill:#7c3aed,color:#fff
+    style D fill:#059669,color:#fff
 ```
 
 ---
 
-## 🌟 Features
+## ✨ Key Features
 
-### 📹 Live Camera Monitoring
-- Real-time workspace observation
-- Continuous frame capture and analysis
-- Customizable camera resolution and FPS
+| Feature | Description |
+|---|---|
+| 📹 Live Camera Monitoring | Continuous observation of the study workspace |
+| 🔍 Object Detection | Identifies phones, books, people and workspace objects |
+| 🧠 AI Reasoning | Gemini-powered contextual study state analysis |
+| 📊 Focus Scoring | Estimates concentration on a scale of 0–100 |
+| 📱 Distraction Detection | Identifies and records potential distractions |
+| 🔊 Voice Assistance | Delivers context-aware recommendations |
+| 😴 Fatigue Indicators | Uses visual indicators to estimate possible fatigue |
+| ⏰ Session Management | Start, pause, resume and end study sessions |
+| ☕ Break Recommendations | Suggests breaks based on study context |
+| 📈 Productivity Analytics | Visualizes focus trends and distraction patterns |
+| 📄 Automated Reports | Generates session, daily and weekly summaries |
+| ⚙️ Custom Configuration | Adjustable camera, voice and monitoring preferences |
 
-### 🔍 Object Detection
-Detects and tracks:
-- Person
-- Phone
-- Books & Notebooks
-- Coffee Cup
-- Backpack
-- Keyboard & Mouse
-- Empty Chair
-- Head pose & Eye gaze
-- Fatigue levels
+### Study State Classification
 
-### 🧠 AI-Powered Analysis
-- **Gemini 2.5 Flash** reasoning about focus state
-- Real-time study state classification:
-  - Focused ✓
-  - Distracted ⚠️
-  - On Break ☕
-  - Fatigued 😴
-  - Idle 🔴
+The AI reasoning module categorizes the observed study environment into the following states:
 
-### 📊 Focus Tracking
-- Real-time focus score (0-100)
-- Focus trends and patterns
-- Historical analysis
-- Performance insights
+| State | Interpretation |
+|---|---|
+| 🟢 Focused | Indicators of active study engagement |
+| 🟡 Distracted | Potential distraction or reduced attention |
+| 🔵 On Break | Temporary study interruption |
+| 🟠 Fatigued | Possible signs of tiredness |
+| 🔴 Idle | No active study engagement detected |
 
-### 🔊 Voice Guidance
-- Natural language AI responses
-- Smart cooldown to prevent spam
-- Context-aware recommendations
-- Motivational messages
-
-### 📱 Distraction Detection
-- Phone distraction alerts
-- Distraction logging and analysis
-- Patterns identification
-- Targeted interventions
-
-### ⏰ Session Management
-- Automatic session tracking
-- Pause/resume functionality
-- Break recommendations
-- Session statistics
-
-### 📈 Analytics & Reports
-- Daily reports
-- Weekly summaries
-- Focus distribution analysis
-- Distraction patterns
-- Productivity trends
+These classifications are AI-generated estimates rather than definitive measurements of attention or mental state.
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ System Architecture
 
-### System Design
+FocusLens follows a modular, service-oriented application architecture that separates the presentation layer, AI integrations, application services and persistent storage.
 
+```mermaid
+flowchart TD
+
+    USER["Student / User"]
+
+    subgraph UI["Presentation Layer"]
+        DASH["Streamlit Dashboard"]
+        ANALYTICS["Analytics"]
+        REPORTS["Reports"]
+        SETTINGS["Settings"]
+    end
+
+    subgraph AI["Vision & Intelligence Layer"]
+        CAMERA["Camera Service<br/>OpenCV"]
+        VISION["Vision Service<br/>Afferens API"]
+        GEMINI["AI Reasoning Service<br/>Gemini 2.5 Flash"]
+    end
+
+    subgraph SERVICES["Application Service Layer"]
+        FOCUS["Focus Service"]
+        SESSION["Session Service"]
+        VOICE["Voice Service"]
+        REPORT["Analytics Service"]
+        LOGGER["Logging Service"]
+    end
+
+    subgraph STORAGE["Data Layer"]
+        DB[("SQLite Database")]
+        LOGS["Application Logs"]
+        FILES["Generated Reports"]
+    end
+
+    USER --> DASH
+    DASH --> CAMERA
+    DASH --> SETTINGS
+    CAMERA --> VISION
+    VISION --> GEMINI
+
+    GEMINI --> FOCUS
+    GEMINI --> VOICE
+    GEMINI --> SESSION
+
+    FOCUS --> DB
+    SESSION --> DB
+    REPORT --> DB
+
+    VOICE --> USER
+    FOCUS --> DASH
+
+    DB --> REPORT
+    REPORT --> ANALYTICS
+    REPORT --> REPORTS
+    REPORT --> FILES
+
+    LOGGER --> LOGS
 ```
-┌─────────────────────────────────────────────┐
-│           Streamlit Dashboard               │
-├─────────────────────────────────────────────┤
-│  Dashboard │ Analytics │ Reports │ Settings  │
-└──────────────────┬──────────────────────────┘
-                   │
-        ┌──────────┼──────────┐
-        ↓          ↓          ↓
-    ┌────────┐ ┌────────┐ ┌────────┐
-    │ Camera │ │ Vision │ │ Gemini │
-    │Service │ │Service │ │Service │
-    └────────┘ └────────┘ └────────┘
-        ↓          ↓          ↓
-        └──────────┼──────────┘
-                   ↓
-         ┌─────────────────────┐
-         │  Session Service    │
-         │  Focus Service      │
-         │  Voice Service      │
-         └──────────┬──────────┘
-                    ↓
-         ┌─────────────────────┐
-         │   SQLite Database   │
-         └─────────────────────┘
-```
 
-### Tech Stack
+### Architecture Layers
 
-| Component | Technology |
-|-----------|------------|
-| **Frontend** | Streamlit 1.28+ |
-| **Backend** | Python 3.8+ |
-| **AI/ML** | Google Gemini 2.5 Flash |
-| **Vision** | Afferens Vision API + OpenCV |
-| **Database** | SQLite3 |
-| **Charts** | Plotly |
-| **Voice** | pyttsx3 |
-| **HTTP** | Requests |
+| Layer | Responsibility |
+|---|---|
+| Presentation Layer | Dashboard, settings, analytics and reports |
+| Vision Layer | Camera capture and visual context extraction |
+| Intelligence Layer | AI reasoning and recommendation generation |
+| Service Layer | Focus scoring, session tracking and voice assistance |
+| Data Layer | Persistent storage, logging and report management |
 
 ---
 
-## 📋 Project Structure
+## ⚙️ Application Workflow
 
+```mermaid
+flowchart TD
+
+    A([Start Study Session])
+    B["Initialize Webcam"]
+    C["Capture Workspace Frame"]
+    D["Analyze Objects & Visual Indicators"]
+    E["Send Context to Gemini"]
+    F["Determine Study State"]
+    G["Calculate Focus Score"]
+    H{"Distraction or Fatigue Detected?"}
+    I["Generate Context-Aware Guidance"]
+    J["Update Dashboard"]
+    K["Store Session Metrics"]
+    L{"Session Ended?"}
+    M["Generate Session Report"]
+    N([End Session])
+
+    A --> B --> C --> D --> E --> F --> G --> H
+
+    H -->|Yes| I
+    H -->|No| J
+
+    I --> J
+    J --> K --> L
+
+    L -->|No| C
+    L -->|Yes| M --> N
 ```
+
+### 1. Observe
+
+- Capture frames using OpenCV.
+- Apply configurable camera resolution and frame intervals.
+- Prepare visual data for analysis.
+
+### 2. Understand
+
+Analyze visual indicators such as:
+
+- Person and workspace presence.
+- Smartphones and potential distractions.
+- Books and notebooks.
+- Keyboard and mouse.
+- Coffee cups and backpacks.
+- Head pose and eye gaze.
+- Possible fatigue indicators.
+
+### 3. Reason
+
+Google Gemini processes the extracted context to estimate:
+
+- Current study state.
+- Potential distractions.
+- Focus level.
+- Recommended actions.
+- Break requirements.
+- Personalized feedback.
+
+### 4. Act
+
+The application delivers results through:
+
+- Real-time dashboard updates.
+- Text-to-speech recommendations.
+- Distraction alerts.
+- Session event logging.
+- Persistent focus score tracking.
+- Productivity reports.
+
+---
+
+## 🧮 Focus Scoring Algorithm
+
+FocusLens uses a documented rule-based scoring approach to estimate study engagement.
+
+### Scoring Parameters
+
+| Parameter | Score Adjustment |
+|---|---:|
+| Initial base score | 100 |
+| Distracting object detected | -15 per object |
+| Looking away from screen | -20 |
+| High fatigue indicators | -25 |
+| Study materials present | +5 |
+| Input devices visible | +3 |
+
+### Mathematical Representation
+
+```text
+Raw Score = 100
+            - (15 × distracting_objects)
+            - (20 × looking_away)
+            - (25 × high_fatigue)
+            + (5 × study_materials)
+            + (3 × input_devices)
+
+Final Score = max(0, min(100, Raw Score))
+```
+
+Boolean indicators use 1 when detected and 0 otherwise.
+
+### Example
+
+Consider a study environment containing:
+
+- One distracting smartphone.
+- Books and notebooks.
+- Keyboard and mouse.
+- No fatigue indicators.
+- No looking-away penalty.
+
+```text
+Focus Score = 100 - 15 + 5 + 3
+
+Focus Score = 93 / 100
+```
+
+The score is restricted to the range of 0–100.
+
+> Focus scores are heuristic productivity indicators, not scientifically validated measurements of concentration.
+
+---
+
+## 🛠️ Technology Stack
+
+### Core Technologies
+
+| Category | Technology | Purpose |
+|---|---|---|
+| Programming Language | Python | Application development |
+| Frontend | Streamlit | Interactive web dashboard |
+| Generative AI | Google Gemini 2.5 Flash | Contextual reasoning |
+| Computer Vision | OpenCV | Camera capture and image processing |
+| Vision Integration | Afferens Vision API | Object and visual context analysis |
+| Database | SQLite3 | Persistent session storage |
+| Data Visualization | Plotly | Interactive charts |
+| Voice Assistance | pyttsx3 | Text-to-speech feedback |
+| HTTP Communication | Requests | External API integration |
+| Configuration | Environment variables | API keys and application settings |
+
+### Technical Concepts
+
+- Computer Vision
+- Generative AI Integration
+- Prompt Engineering
+- REST API Integration
+- Modular Software Architecture
+- Database Management
+- Real-Time Monitoring
+- Data Visualization
+- Event Logging
+- Text-to-Speech
+- Environment-Based Configuration
+
+---
+
+## 📂 Project Structure
+
+```text
 FocusLens/
-├── app.py                    # Main Streamlit application
-├── config.py                 # Configuration management
-├── requirements.txt          # Python dependencies
-├── README.md                 # This file
-├── .env.example             # Environment variables template
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── .env.example
 │
 ├── database/
-│   └── database.py          # SQLite database management
+│   └── database.py
 │
 ├── services/
-│   ├── logger_service.py    # Logging service
-│   ├── camera_service.py    # Camera capture & management
-│   ├── vision_service.py    # Afferens Vision API integration
-│   ├── gemini_service.py    # Google Gemini AI integration
-│   ├── voice_service.py     # Text-to-speech service
-│   ├── session_service.py   # Study session management
-│   ├── focus_service.py     # Focus analysis service
-│   └── analytics_service.py # Report generation service
+│   ├── logger_service.py
+│   ├── camera_service.py
+│   ├── vision_service.py
+│   ├── gemini_service.py
+│   ├── voice_service.py
+│   ├── session_service.py
+│   ├── focus_service.py
+│   └── analytics_service.py
 │
 ├── ui/
-│   ├── dashboard.py         # Main dashboard controller
-│   ├── cards.py             # UI card components
-│   ├── charts.py            # Plotly chart components
-│   └── camera_view.py       # Camera display component
+│   ├── dashboard.py
+│   ├── cards.py
+│   ├── charts.py
+│   └── camera_view.py
 │
 ├── pages/
-│   ├── Analytics.py         # Analytics page
-│   ├── Reports.py           # Reports page
-│   └── Settings.py          # Settings page
+│   ├── Analytics.py
+│   ├── Reports.py
+│   └── Settings.py
 │
 ├── models/
-│   └── session.py           # Data models
+│   └── session.py
 │
 ├── utils/
-│   ├── constants.py         # Application constants
-│   ├── helpers.py           # Helper functions
-│   ├── prompts.py           # Gemini prompts
-│   └── styles.py            # UI styles
+│   ├── constants.py
+│   ├── helpers.py
+│   ├── prompts.py
+│   └── styles.py
 │
-├── logs/                    # Application logs
-│   └── focuslens.log       # Log file (generated)
+├── logs/
+│   └── focuslens.log
 │
-└── reports/                 # Generated reports
-    └── (generated reports)
+└── reports/
+    └── Generated Reports
 ```
+
+### Module Responsibilities
+
+| Module | Responsibility |
+|---|---|
+| `app.py` | Main Streamlit application |
+| `config.py` | Application configuration |
+| `camera_service.py` | Webcam capture and management |
+| `vision_service.py` | Vision API integration |
+| `gemini_service.py` | Gemini AI communication |
+| `focus_service.py` | Focus score calculation |
+| `session_service.py` | Study session lifecycle |
+| `voice_service.py` | Text-to-speech assistance |
+| `analytics_service.py` | Productivity analysis and reports |
+| `logger_service.py` | Application logging |
+| `database.py` | SQLite database operations |
+| `prompts.py` | Specialized AI prompts |
+
+---
+
+## 🗄️ Database Design
+
+FocusLens uses SQLite to maintain study sessions, focus scores, events, distractions and generated reports.
+
+```mermaid
+erDiagram
+
+    SESSIONS ||--o{ EVENTS : contains
+    SESSIONS ||--o{ FOCUS_SCORES : records
+    SESSIONS ||--o{ DISTRACTIONS : detects
+    SESSIONS ||--o{ REPORTS : generates
+
+    SESSIONS {
+        string session_id PK
+        datetime start_time
+        datetime end_time
+        int study_duration
+        int break_duration
+        float average_focus_score
+        int phone_detections
+    }
+
+    EVENTS {
+        string event_id PK
+        string session_id FK
+        string event_type
+        datetime timestamp
+        string study_state
+        float focus_score
+        string detected_objects
+        string voice_message
+    }
+
+    FOCUS_SCORES {
+        string score_id PK
+        string session_id FK
+        datetime timestamp
+        float score
+        string study_state
+        string detected_objects
+    }
+
+    DISTRACTIONS {
+        string distraction_id PK
+        string session_id FK
+        datetime timestamp
+        string object_type
+        int duration_seconds
+    }
+
+    REPORTS {
+        string report_id PK
+        string session_id FK
+        string summary
+        string achievements
+        string suggestions
+        float overall_rating
+    }
+```
+
+### Database Tables
+
+| Table | Purpose |
+|---|---|
+| `sessions` | Stores study session information |
+| `events` | Records study states and important activities |
+| `focus_scores` | Maintains historical focus measurements |
+| `distractions` | Records distraction events |
+| `reports` | Stores generated productivity summaries |
+
+---
+
+## 🧠 AI Reasoning & Prompt Engineering
+
+FocusLens uses specialized Gemini prompts for different application scenarios.
+
+### Vision Analysis
+
+Analyzes detected objects and visual context to generate structured insights.
+
+Expected response fields:
+
+```json
+{
+  "study_state": "Focused",
+  "focus_score": 93,
+  "voice_message": "Great progress! Keep going.",
+  "recommended_action": "Continue studying"
+}
+```
+
+### Session Summary
+
+Generates personalized study performance insights.
+
+```json
+{
+  "achievements": [
+    "Maintained consistent focus"
+  ],
+  "improvements": [
+    "Reduce smartphone distractions"
+  ],
+  "suggestions": [
+    "Take regular study breaks"
+  ],
+  "rating": 8.5
+}
+```
+
+### Break Recommendation
+
+Evaluates whether a study break may be beneficial.
+
+```json
+{
+  "should_break": true,
+  "break_reason": "Extended study session",
+  "break_duration": 5,
+  "activity": "Stretch and relax"
+}
+```
+
+The above JSON responses are illustrative examples of the documented response structures.
 
 ---
 
 ## 🚀 Installation
 
 ### Prerequisites
-- Python 3.8 or higher
-- Webcam
-- GPU recommended (for faster processing)
 
-### Setup Steps
+Ensure the following are available:
 
-1. **Clone or extract the repository**
-   ```bash
-   cd focuslensai
-   ```
+- Python 3.8 or higher, subject to dependency compatibility.
+- Git.
+- Functional webcam.
+- Internet connection for external AI APIs.
+- Google Gemini API key.
+- Afferens Vision API key if using the external vision integration.
 
-2. **Create virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/Scripts/activate  # On Windows
-   # or
-   source venv/bin/activate      # On macOS/Linux
-   ```
+### Step 1 — Obtain the Repository
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+Download or clone this repository using its GitHub Code menu.
 
-4. **Configure environment variables**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your API keys
-   ```
+Open a terminal in the project root directory containing `app.py` and `requirements.txt`.
 
-5. **Run the application**
-   ```bash
-   streamlit run app.py
-   ```
+### Step 2 — Create a Virtual Environment
 
-6. **Open in browser**
-   - Navigate to `http://localhost:8501`
+```bash
+python -m venv venv
+```
+
+#### Windows PowerShell
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+#### Windows Command Prompt
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+#### Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+### Step 3 — Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Step 4 — Configure Environment Variables
+
+#### Windows
+
+```cmd
+copy .env.example .env
+```
+
+#### Linux / macOS
+
+```bash
+cp .env.example .env
+```
+
+Add your API keys to the `.env` file.
+
+### Step 5 — Start the Application
+
+```bash
+streamlit run app.py
+```
+
+Open the following URL in your browser:
+
+```text
+http://localhost:8501
+```
 
 ---
 
-## 🔐 Environment Setup
+## 🔐 Environment Configuration
 
-### Required API Keys
+### Google Gemini API
 
-#### Google Gemini API
-1. Visit https://ai.google.dev/
-2. Create a new API key
-3. Add to `.env`:
-   ```
-   GEMINI_API_KEY=your_key_here
-   ```
+1. Visit [Google AI Studio](https://aistudio.google.com/).
+2. Generate an API key.
+3. Add the key to your `.env` file.
 
-#### Afferens Vision API (Optional)
-1. Visit https://www.afferens.ai/
-2. Sign up and get API key
-3. Add to `.env`:
-   ```
-   AFFERENS_API_KEY=your_key_here
-   ```
+### Afferens Vision API
 
-### Configuration File
+1. Visit [Afferens](https://www.afferens.ai/).
+2. Obtain an API key if using the vision integration.
+3. Add the key to your `.env` file.
 
-Create a `.env` file in the project root:
+### Example `.env` File
 
 ```env
-# Required
+# AI Configuration
 GEMINI_API_KEY=your_gemini_api_key
-
-# Optional
 AFFERENS_API_KEY=your_afferens_api_key
 
-# Database
+# Database Configuration
 DATABASE_PATH=focuslens.db
 
-# Camera (defaults to 1280x720 @ 30fps)
+# Camera Configuration
 CAMERA_INDEX=0
 FRAME_INTERVAL=5
 CAMERA_WIDTH=1280
 CAMERA_HEIGHT=720
 CAMERA_FPS=30
 
-# Features
+# Feature Configuration
 VOICE_ENABLED=true
 VISION_API_ENABLED=true
 
-# Logging
+# Logging Configuration
 LOG_LEVEL=INFO
 LOG_FILE=focuslens.log
 
-# Break & Focus Settings
+# Study Session Configuration
 BREAK_INTERVAL=40
 BREAK_DURATION=5
 VOICE_COOLDOWN=30
+```
+
+### Security Recommendations
+
+- Never commit actual API keys.
+- Add `.env` to `.gitignore`.
+- Keep personal study data out of public repositories.
+- Rotate credentials if accidentally exposed.
+
+Recommended `.gitignore` entries:
+
+```gitignore
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+logs/
+reports/
 ```
 
 ---
 
 ## 📖 Usage
 
-### Starting a Session
+### Starting a Study Session
 
-1. **Click "▶ Start Session"** in the sidebar
-2. **Position your camera** to see your workspace
-3. **Begin studying** - the AI automatically monitors you
+1. Launch the Streamlit application.
+2. Allow the application to access the webcam.
+3. Position the camera toward your study workspace.
+4. Select **Start Session**.
+5. Begin studying.
 
-### During a Session
+### During the Session
 
-- 📊 **Dashboard**: Real-time focus score and status
-- 📹 **Camera Feed**: Live workspace monitoring with annotations
-- 💬 **AI Insights**: Voice guidance and recommendations
-- ⚠️ **Alerts**: Distraction notifications
+FocusLens provides:
 
-### Ending a Session
+- Live camera monitoring.
+- Current study state.
+- Real-time focus score.
+- Potential distraction alerts.
+- AI-generated recommendations.
+- Voice guidance.
+- Break suggestions.
 
-1. **Click "⏹ End Session"** when finished
-2. **AI generates report** with:
-   - Study duration
-   - Focus statistics
-   - Achievements
-   - Improvement areas
-   - Personalized suggestions
+### Ending the Session
 
-### Analyzing Results
+Select **End Session** to finish monitoring and generate a study summary containing:
 
-- **📊 Analytics Tab**: Trends, patterns, distribution
-- **📄 Reports Tab**: Daily/weekly/session reports
-- **⚙️ Settings Tab**: Configuration & preferences
-
----
-
-## 💡 How It Works
-
-### The Observe-Understand-Reason-Act Framework
-
-#### 1. **Observe** 📹
-- Camera captures frames at configured interval
-- Preprocesses images for analysis
-- Maintains frame buffer for processing
-
-#### 2. **Understand** 🔍
-- **Vision API** detects:
-  - Objects in the scene
-  - Head pose and eye gaze
-  - Fatigue indicators
-- Extracts environmental context
-- Analyzes visual features
-
-#### 3. **Reason** 🧠
-- **Gemini AI** analyzes:
-  - Current focus state
-  - Presence of distractions
-  - Motivation level
-  - Break recommendations
-- Returns JSON with insights
-- Determines recommended action
-
-#### 4. **Act** 🔊
-- **Voice feedback**: Natural language response
-- **Dashboard update**: Real-time metrics
-- **Database logging**: Event recording
-- **Session tracking**: Continuous monitoring
-
-### Focus Scoring Algorithm
-
-```
-Base Score: 100
-
-Adjustments:
-- Distracting object detected:        -15 per object
-- Not looking at screen:              -20
-- High fatigue:                        -25
-- Study materials present:              +5
-- Input devices visible:                +3
-
-Final Score: MAX(0, MIN(100, adjusted))
-```
+- Total study duration.
+- Average focus score.
+- Detected distractions.
+- Achievements.
+- Improvement areas.
+- Personalized recommendations.
 
 ---
 
-## 📊 Data Models
+## 📊 Dashboard & Analytics
 
-### Session
-```python
-{
-    "session_id": "unique_id",
-    "start_time": "ISO timestamp",
-    "end_time": "ISO timestamp",
-    "study_duration": 1800,  # seconds
-    "average_focus_score": 85.5,
-    "events": [...],
-    "focus_scores": [...],
-    "distractions": [...]
-}
-```
+### Dashboard
 
-### Event
-```python
-{
-    "event_id": "unique_id",
-    "session_id": "session_id",
-    "event_type": "FOCUS|DISTRACTION|BREAK",
-    "timestamp": "ISO timestamp",
-    "study_state": "Focused|Distracted|Break|Fatigued",
-    "focus_score": 85,
-    "detected_objects": ["phone", "keyboard"],
-    "voice_message": "Great focus!",
-    "metadata": {...}
-}
-```
+The primary interface provides:
 
-### Report
-```python
-{
-    "report_id": "unique_id",
-    "session_id": "session_id",
-    "study_duration_str": "30m",
-    "average_focus_score": 82.3,
-    "distractions_count": 3,
-    "summary": "AI generated summary",
-    "achievements": ["Maintained 80+ focus", ...],
-    "suggestions": ["Take more breaks", ...]
-}
-```
+- Live workspace camera feed.
+- Current focus score.
+- Study state classification.
+- AI-generated insights.
+- Session duration.
+- Distraction notifications.
+
+### Analytics
+
+The analytics module provides:
+
+- Focus score trends.
+- Historical session analysis.
+- Study state distribution.
+- Distraction patterns.
+- Productivity insights.
+
+### Reports
+
+The reporting module supports:
+
+- Individual session reports.
+- Daily study summaries.
+- Weekly productivity summaries.
+- AI-generated recommendations.
+
+### Settings
+
+The settings module allows configuration of:
+
+- Camera preferences.
+- Monitoring frequency.
+- Voice assistance.
+- Break intervals.
+- Application preferences.
 
 ---
 
-## 🎯 Gemini Prompts
+## ⚙️ Configuration Reference
 
-The system uses specialized prompts for different scenarios:
-
-### Vision Analysis Prompt
-```
-Analyze detected objects and head pose.
-Return: study_state, focus_score, voice_message, recommended_action
-```
-
-### Session Summary Prompt
-```
-Summarize study session performance.
-Return: achievements, improvements, suggestions, rating
-```
-
-### Break Recommendation Prompt
-```
-Should user take a break?
-Return: should_break, break_reason, break_duration, activity
-```
-
----
-
-## 📊 Database Schema
-
-### Tables
-
-**sessions**
-- session_id (PK)
-- start_time, end_time
-- study_duration, break_duration
-- average_focus_score
-- phone_detections
-
-**events**
-- event_id (PK)
-- session_id (FK)
-- event_type, timestamp
-- study_state, focus_score
-- detected_objects, voice_message
-
-**focus_scores**
-- score_id (PK)
-- session_id (FK), timestamp
-- score, study_state
-- detected_objects
-
-**distractions**
-- distraction_id (PK)
-- session_id (FK), timestamp
-- object_type, duration_seconds
-
-**reports**
-- report_id (PK)
-- session_id (FK)
-- summary, achievements
-- suggestions, overall_rating
-
----
-
-## 🔧 Configuration Options
-
-| Option | Default | Description |
-|--------|---------|-------------|
-| `CAMERA_INDEX` | 0 | Webcam index |
-| `FRAME_INTERVAL` | 5 | Seconds between frame analysis |
-| `VOICE_ENABLED` | true | Enable text-to-speech |
-| `VOICE_COOLDOWN` | 30 | Seconds between voice messages |
+| Parameter | Default | Description |
+|---|---:|---|
+| `CAMERA_INDEX` | 0 | Camera device index |
+| `CAMERA_WIDTH` | 1280 | Camera frame width |
+| `CAMERA_HEIGHT` | 720 | Camera frame height |
+| `CAMERA_FPS` | 30 | Camera frames per second |
+| `FRAME_INTERVAL` | 5 | Seconds between frame analyses |
+| `VOICE_ENABLED` | true | Enable voice guidance |
+| `VOICE_COOLDOWN` | 30 | Minimum interval between voice messages |
 | `BREAK_INTERVAL` | 40 | Minutes before break recommendation |
-| `FOCUS_SCORE_THRESHOLD` | 80 | High focus score threshold |
-| `TEMPERATURE` | 0.7 | Gemini temperature (creativity) |
-| `MAX_TOKENS` | 500 | Gemini max response tokens |
+| `BREAK_DURATION` | 5 | Recommended break duration in minutes |
+| `FOCUS_SCORE_THRESHOLD` | 80 | High-focus threshold |
+| `TEMPERATURE` | 0.7 | Gemini response variability |
+| `MAX_TOKENS` | 500 | Gemini response token limit |
 
 ---
 
-## 🚨 Troubleshooting
+## 🔧 Troubleshooting
 
 ### Camera Not Working
-- Check camera permissions
-- Verify `CAMERA_INDEX` (try 0, 1, 2...)
-- Test with `python -c "import cv2; cap = cv2.VideoCapture(0); print(cap.isOpened())"`
+
+- Check operating system camera permissions.
+- Close other applications using the webcam.
+- Try another camera index.
+
+Test camera connectivity:
+
+```bash
+python -c "import cv2; c=cv2.VideoCapture(0); print(c.isOpened()); c.release()"
+```
 
 ### Gemini API Errors
-- Verify API key in `.env`
-- Check internet connection
-- Ensure API quotas not exceeded
 
-### Voice Not Working
-- Check `VOICE_ENABLED=true` in `.env`
-- Verify speaker volume
-- On Linux, may need: `sudo apt-get install espeak`
+- Verify the API key.
+- Check internet connectivity.
+- Check API usage limits.
+- Confirm that the configured model is available.
 
-### Database Issues
-- Delete `focuslens.db` to reset
-- Check write permissions in directory
+### Voice Assistance Not Working
+
+- Verify `VOICE_ENABLED=true`.
+- Check system audio settings.
+- Ensure the required text-to-speech engine is installed.
+
+On supported Linux distributions:
+
+```bash
+sudo apt-get install espeak
+```
+
+### Database Errors
+
+- Verify database path configuration.
+- Check directory write permissions.
+- Back up the database before attempting a reset.
 
 ---
 
-## 📈 Performance Tips
+## ⚡ Performance Considerations
 
-1. **Adjust Frame Interval**: Higher = faster, lower accuracy
-2. **Reduce Camera Resolution**: Speeds up processing
-3. **Use GPU**: Install CUDA for faster inference
-4. **Close Background Apps**: Reduces system load
-5. **Good Lighting**: Improves detection accuracy
+- Increase the frame analysis interval to reduce processing frequency and API usage.
+- Reduce camera resolution if processing is slow.
+- Maintain adequate workspace lighting.
+- Close unnecessary background applications.
+- Configure voice cooldown to avoid repeated notifications.
+- Monitor external API quotas.
+
+Higher analysis intervals reduce processing load but may also reduce responsiveness to short distractions.
 
 ---
 
-## 🔮 Future Enhancements
+## 🔒 Privacy & Responsible AI
+
+FocusLens analyzes webcam-derived information to estimate study engagement.
+
+Users should:
+
+- Enable monitoring only with informed consent.
+- Avoid capturing other people without permission.
+- Review external API data-processing policies.
+- Avoid exposing sensitive workspace information.
+- Protect stored session data and generated reports.
+
+AI-generated focus scores and fatigue indicators are approximate and may be inaccurate.
+
+FocusLens is intended as a personal productivity assistant, not a medical diagnostic tool or an employee surveillance system.
+
+---
+
+## 🔮 Future Roadmap
+
+### Computer Vision Enhancements
 
 - [ ] Multiple camera support
-- [ ] Emotion recognition
-- [ ] Pose estimation
-- [ ] Hand gesture detection
-- [ ] Multi-user support
-- [ ] Cloud synchronization
-- [ ] Mobile app companion
-- [ ] Advanced calendar integration
-- [ ] Team productivity analytics
+- [ ] Advanced pose estimation
+- [ ] Hand gesture recognition
+- [ ] Dedicated eye-tracking integration
 - [ ] Custom AI model training
-- [ ] Eye-tracking integration
-- [ ] Biometric sensors
+
+### Productivity Enhancements
+
+- [ ] Advanced calendar integration
+- [ ] Personalized study schedules
+- [ ] Multi-user support
+- [ ] Team productivity analytics
+
+### Platform Enhancements
+
+- [ ] Cloud synchronization
+- [ ] Mobile companion application
+- [ ] Biometric sensor integration
+- [ ] Advanced emotion recognition research
 
 ---
 
-## 📄 License
+## 🎓 Learning Outcomes
 
-This project was created for the AI Hardware Hackathon 2024.
+This project demonstrates practical experience in:
+
+- Python application development.
+- Computer vision and webcam integration.
+- Generative AI API integration.
+- Prompt engineering and structured AI responses.
+- Modular application architecture.
+- SQLite database design.
+- Real-time data visualization.
+- Text-to-speech integration.
+- Environment configuration and credential management.
+- Building an end-to-end AI-powered application.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
+Contributions, bug reports and feature suggestions are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+
+```bash
+git checkout -b feature/new-feature
+```
+
+3. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push the branch.
+
+```bash
+git push origin feature/new-feature
+```
+
+5. Open a pull request.
 
 ---
 
-## 📞 Support
+## 👨‍💻 Developer
 
-For issues, questions, or suggestions:
-- 📧 Email: support@focuslens.ai
-- 💬 Discord: [Join Community](#)
-- 🐛 GitHub Issues: [Report Bug](#)
+**Ajay Kumar Yerragunta**
+
+Information Technology Undergraduate  
+Vasavi College of Engineering, Hyderabad
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/YerraguntaAjayKumar)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ajaykumaryerragunta)
+[![Portfolio](https://img.shields.io/badge/Portfolio-111827?style=for-the-badge&logo=githubpages&logoColor=white)](https://yerraguntaajaykumar.github.io/Myportfolio/)
 
 ---
 
 ## 🙏 Acknowledgments
 
-- **Google Gemini** for AI reasoning
-- **Afferens Vision** for object detection
-- **OpenCV** for computer vision
-- **Streamlit** for rapid UI development
-- **Plotly** for interactive visualizations
+- [Google Gemini](https://ai.google.dev/) — Generative AI reasoning.
+- [Afferens](https://www.afferens.ai/) — Vision API integration.
+- [OpenCV](https://opencv.org/) — Computer vision and camera processing.
+- [Streamlit](https://streamlit.io/) — Interactive application development.
+- [Plotly](https://plotly.com/python/) — Data visualization.
+- [SQLite](https://sqlite.org/) — Persistent data storage.
 
 ---
 
-## 📊 Architecture Diagram
+<div align="center">
 
-```
-┌───────────────────────────────────────────────────────┐
-│          FocusLens - AI Study Intelligence            │
-├───────────────────────────────────────────────────────┤
-│                                                       │
-│  Observe          Understand         Reason    Act   │
-│  ┌────────┐       ┌──────────┐      ┌─────────┐     │
-│  │ Camera │  -->  │ Afferens │ -->  │ Gemini  │     │
-│  │OpenCV  │       │Vision API│      │2.5Flash │     │
-│  └────────┘       └──────────┘      └────┬────┘     │
-│                                           │          │
-│                                           v          │
-│                                    ┌──────────────┐  │
-│                                    │Voice Output  │  │
-│                                    │Dashboard UI  │  │
-│                                    │Logging/Store │  │
-│                                    └──────────────┘  │
-│                                           │          │
-│                                           v          │
-│                                    ┌──────────────┐  │
-│                                    │  SQLite DB   │  │
-│                                    │Analytics    │  │
-│                                    │Reports      │  │
-│                                    └──────────────┘  │
-│                                                       │
-└───────────────────────────────────────────────────────┘
-```
+### 🎯 Focus Better. Study Smarter. Grow Consistently.
 
----
+**FocusLens — AI Study Intelligence System**
 
-**Happy Studying! 🎓**
+Built with Python, Computer Vision and Generative AI.
 
-Built with ❤️ for the 24-Hour AI Hardware Hackathon
+⭐ Star this repository if you find the project interesting!
+
+</div>
